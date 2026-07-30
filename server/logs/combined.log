@@ -1,0 +1,88 @@
+{"level":"info","message":"Initialized DB collection: students.json","service":"certify-flow-service","timestamp":"2026-07-29 17:51:57"}
+{"level":"info","message":"Initialized DB collection: templates.json","service":"certify-flow-service","timestamp":"2026-07-29 17:51:57"}
+{"level":"info","message":"Initialized DB collection: logs.json","service":"certify-flow-service","timestamp":"2026-07-29 17:51:57"}
+{"level":"info","message":"Initialized DB collection: settings.json","service":"certify-flow-service","timestamp":"2026-07-29 17:51:57"}
+{"level":"info","message":"Initialized DB collection: schedules.json","service":"certify-flow-service","timestamp":"2026-07-29 17:51:57"}
+{"level":"info","message":"🚀 CertifyFlow Server running on http://localhost:3000","service":"certify-flow-service","timestamp":"2026-07-29 17:52:14"}
+{"level":"info","message":"Application storage directories verified.","service":"certify-flow-service","timestamp":"2026-07-29 17:52:14"}
+{"level":"info","message":"Imported 1 students into system database.","service":"certify-flow-service","timestamp":"2026-07-29 19:01:34"}
+{"level":"info","message":"Launching new Puppeteer headless browser instance...","service":"certify-flow-service","timestamp":"2026-07-29 19:02:10"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:02:15"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:02:15"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:02:21"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:02:21"}
+{"level":"info","message":"🚀 CertifyFlow Server running on http://localhost:3000","service":"certify-flow-service","timestamp":"2026-07-29 19:11:15"}
+{"level":"info","message":"Application storage directories verified.","service":"certify-flow-service","timestamp":"2026-07-29 19:11:15"}
+{"level":"info","message":"🚀 CertifyFlow Server running on http://localhost:3000","service":"certify-flow-service","timestamp":"2026-07-29 19:27:00"}
+{"level":"info","message":"Application storage directories verified.","service":"certify-flow-service","timestamp":"2026-07-29 19:27:00"}
+{"level":"info","message":"Launching new Puppeteer headless browser instance...","service":"certify-flow-service","timestamp":"2026-07-29 19:28:20"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:28:23"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:28:23"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:32:57"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:32:57"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:33:24"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:33:24"}
+{"level":"info","message":"Google Account successfully authenticated: sonalisaha.tech2004@gmail.com","service":"certify-flow-service","timestamp":"2026-07-29 19:39:58"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:40:48"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:40:48"}
+{"level":"info","message":"PDF successfully generated: Test_Certificate_CERT-TEST-1785334289945.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:41:32"}
+{"level":"info","message":"Gmail API successfully sent email to sonalisaha.tech2004@gmail.com [MessageID: 19fae376876e8339]","service":"certify-flow-service","timestamp":"2026-07-29 19:41:34"}
+{"level":"info","message":"Test certificate email sent successfully to sonalisaha.tech2004@gmail.com","service":"certify-flow-service","timestamp":"2026-07-29 19:41:34"}
+{"level":"info","message":"Imported 1 students into system database.","service":"certify-flow-service","timestamp":"2026-07-29 19:43:23"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:43:33"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:43:33"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:43:35"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:43:35"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:43:40"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:43:40"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:43:42"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:43:42"}
+{"level":"info","message":"Google Account disconnected.","service":"certify-flow-service","timestamp":"2026-07-29 19:45:29"}
+{"level":"info","message":"Google Account successfully authenticated: swarnava2003.sonu@gmail.com","service":"certify-flow-service","timestamp":"2026-07-29 19:45:57"}
+{"level":"info","message":"PDF successfully generated: Test_Certificate_CERT-TEST-1785334581060.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:46:23"}
+{"level":"error","message":"Gmail API send failed for swarnava2003.sonu@gmail.com: Insufficient Permission","service":"certify-flow-service","timestamp":"2026-07-29 19:46:25"}
+{"level":"error","message":"API Error [POST /api/v1/email/send-test]: Gmail API Quota Exceeded or Permission Denied","service":"certify-flow-service","stack":"Error: Gmail API Quota Exceeded or Permission Denied\n    at GmailService.sendCertificateEmail (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\server\\services\\gmailService.js:154:13)\n    at async exports.sendTestEmail (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\server\\controllers\\emailController.js:147:24)","timestamp":"2026-07-29 19:46:25"}
+{"level":"info","message":"PDF successfully generated: Test_Certificate_CERT-TEST-1785334600276.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:46:42"}
+{"level":"error","message":"Gmail API send failed for swarnava2003.sonu@gmail.com: Insufficient Permission","service":"certify-flow-service","timestamp":"2026-07-29 19:46:43"}
+{"level":"error","message":"API Error [POST /api/v1/email/send-test]: Gmail API Quota Exceeded or Permission Denied","service":"certify-flow-service","stack":"Error: Gmail API Quota Exceeded or Permission Denied\n    at GmailService.sendCertificateEmail (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\server\\services\\gmailService.js:154:13)\n    at async exports.sendTestEmail (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\server\\controllers\\emailController.js:147:24)","timestamp":"2026-07-29 19:46:43"}
+{"level":"info","message":"Google Account disconnected.","service":"certify-flow-service","timestamp":"2026-07-29 19:46:48"}
+{"level":"info","message":"Google Account successfully authenticated: somasaha0405@gmail.com","service":"certify-flow-service","timestamp":"2026-07-29 19:47:12"}
+{"level":"info","message":"PDF successfully generated: Test_Certificate_CERT-TEST-1785334643216.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:47:25"}
+{"level":"info","message":"Gmail API successfully sent email to somasaha0405@gmail.com [MessageID: 19fae3ccf3e5c681]","service":"certify-flow-service","timestamp":"2026-07-29 19:47:27"}
+{"level":"info","message":"Test certificate email sent successfully to somasaha0405@gmail.com","service":"certify-flow-service","timestamp":"2026-07-29 19:47:27"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:48:20"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:48:20"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 19:48:21"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 19:48:21"}
+{"level":"info","message":"Imported 2 students into system database.","service":"certify-flow-service","timestamp":"2026-07-29 21:48:56"}
+{"level":"info","message":"Launching new Puppeteer headless browser instance...","service":"certify-flow-service","timestamp":"2026-07-29 21:49:03"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:07"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:07"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT002_Sonali.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:09"}
+{"level":"error","message":"Failed to send email to sonalisaha.tech2004@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:09"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:10"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:10"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:11"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:11"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT002_Sonali.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:13"}
+{"level":"error","message":"Failed to send email to sonalisaha.tech2004@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:13"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:13"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:13"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:15"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:15"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 21:49:17"}
+{"level":"error","message":"Failed to send email to swarnava2003.sonu@gmail.com: SMTP Credentials (user/pass) are missing in Settings","service":"certify-flow-service","timestamp":"2026-07-29 21:49:18"}
+{"level":"info","message":"🚀 CertifyFlow Server running on http://localhost:3000","service":"certify-flow-service","timestamp":"2026-07-29 21:59:31"}
+{"level":"info","message":"Application storage directories verified.","service":"certify-flow-service","timestamp":"2026-07-29 21:59:31"}
+{"level":"error","message":"API Error [POST /api/v1/certificates/generate-bulk]: Bad escaped character in JSON at position 13 (line 1 column 14)","service":"certify-flow-service","stack":"SyntaxError: Bad escaped character in JSON at position 13 (line 1 column 14)\n    at JSON.parse (<anonymous>)\n    at parse (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\body-parser\\lib\\types\\json.js:96:19)\n    at C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\body-parser\\lib\\read.js:128:18\n    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)\n    at invokeCallback (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\raw-body\\index.js:238:16)\n    at done (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\raw-body\\index.js:227:7)\n    at IncomingMessage.onEnd (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\raw-body\\index.js:287:7)\n    at IncomingMessage.emit (node:events:509:28)\n    at endReadableNT (node:internal/streams/readable:1729:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","timestamp":"2026-07-29 21:59:35"}
+{"level":"error","message":"API Error [POST /api/v1/certificates/generate-bulk]: Bad escaped character in JSON at position 4 (line 1 column 5)","service":"certify-flow-service","stack":"SyntaxError: Bad escaped character in JSON at position 4 (line 1 column 5)\n    at JSON.parse (<anonymous>)\n    at parse (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\body-parser\\lib\\types\\json.js:96:19)\n    at C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\body-parser\\lib\\read.js:128:18\n    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)\n    at invokeCallback (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\raw-body\\index.js:238:16)\n    at done (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\raw-body\\index.js:227:7)\n    at IncomingMessage.onEnd (C:\\Users\\hp\\.gemini\\antigravity\\scratch\\certify-flow\\node_modules\\raw-body\\index.js:287:7)\n    at IncomingMessage.emit (node:events:509:28)\n    at endReadableNT (node:internal/streams/readable:1729:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","timestamp":"2026-07-29 21:59:42"}
+{"level":"info","message":"Launching new Puppeteer headless browser instance...","service":"certify-flow-service","timestamp":"2026-07-29 22:00:17"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 22:00:21"}
+{"level":"info","message":"Google OAuth tokens automatically refreshed","service":"certify-flow-service","timestamp":"2026-07-29 22:00:22"}
+{"level":"info","message":"Gmail API successfully sent email to swarnava2003.sonu@gmail.com [MessageID: 19faeb68594ad8bb]","service":"certify-flow-service","timestamp":"2026-07-29 22:00:24"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT002_Sonali.pdf","service":"certify-flow-service","timestamp":"2026-07-29 22:00:27"}
+{"level":"info","message":"Gmail API successfully sent email to sonalisaha.tech2004@gmail.com [MessageID: 19faeb6941ccb574]","service":"certify-flow-service","timestamp":"2026-07-29 22:00:28"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 22:00:30"}
+{"level":"info","message":"Gmail API successfully sent email to swarnava2003.sonu@gmail.com [MessageID: 19faeb6a2d74ea1c]","service":"certify-flow-service","timestamp":"2026-07-29 22:00:32"}
+{"level":"info","message":"PDF successfully generated: Certificate_CERT001_Swarnava.pdf","service":"certify-flow-service","timestamp":"2026-07-29 22:00:34"}
+{"level":"info","message":"Gmail API successfully sent email to swarnava2003.sonu@gmail.com [MessageID: 19faeb6b207e9ca0]","service":"certify-flow-service","timestamp":"2026-07-29 22:00:36"}

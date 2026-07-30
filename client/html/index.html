@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CertifyFlow - Certificate Generation & Email Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-icon">CF</div>
+        <div>
+          <div class="brand-title">CertifyFlow</div>
+          <div style="font-size: 11px; color: var(--text-dim);">Gmail API v1 Engine</div>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li class="nav-item active" data-view="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </li>
+        <li class="nav-item" data-view="import">
+          <i class="fa-solid fa-file-import"></i>
+          <span>Import Data</span>
+        </li>
+        <li class="nav-item" data-view="designer">
+          <i class="fa-solid fa-palette"></i>
+          <span>Cert Designer</span>
+        </li>
+        <li class="nav-item" data-view="bulk">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Batch & Email</span>
+        </li>
+        <li class="nav-item" data-view="logs">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Audit Logs</span>
+        </li>
+        <li class="nav-item" data-view="scheduler">
+          <i class="fa-solid fa-clock"></i>
+          <span>Scheduler</span>
+        </li>
+        <li class="nav-item" data-view="settings">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Settings</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="btn btn-secondary" style="padding: 8px 12px; font-size: 12px;">
+          <i class="fa-solid fa-moon"></i> Toggle Theme
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <main class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="page-title-box">
+          <h2 id="currentViewTitle">Dashboard Overview</h2>
+          <p id="currentViewSubtitle">System metrics, real-time activity and stats.</p>
+        </div>
+
+        <div class="top-actions">
+          <a href="/verify" target="_blank" class="btn btn-secondary">
+            <i class="fa-solid fa-shield-halved"></i> Verification Portal
+          </a>
+          <button id="btnQuickGenerate" class="btn btn-primary">
+            <i class="fa-solid fa-bolt"></i> Generate All Pending
+          </button>
+        </div>
+      </header>
+
+      <!-- View: Dashboard -->
+      <section id="view-dashboard" class="view-container active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <div class="stat-val" id="statTotalStudents">0</div>
+              <div class="stat-lbl">Total Students</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <div class="stat-val" id="statGeneratedCerts">0</div>
+              <div class="stat-lbl">Certificates Generated</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="color: var(--accent-success); background: rgba(16,185,129,0.15);"><i class="fa-solid fa-envelope-circle-check"></i></div>
+            <div>
+              <div class="stat-val" id="statEmailsSent">0</div>
+              <div class="stat-lbl">Gmail API Sent</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" style="color: var(--accent-danger); background: rgba(239,68,68,0.15);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div>
+              <div class="stat-val" id="statFailedEmails">0</div>
+              <div class="stat-lbl">Failed Dispatches</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity Feed</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Live audit log of recent certificate generations and Gmail API dispatches.</p>
+          
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Student</th>
+                  <th>Course</th>
+                  <th>Certificate ID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentActivityBody">
+                <tr><td colspan="5" style="text-align:center; color:var(--text-dim);">No activity logged yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Import Data -->
+      <section id="view-import" class="view-container">
+        <div class="glass-card">
+          <h3><i class="fa-solid fa-file-excel"></i> Excel / CSV Drag & Drop Upload</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Upload student record files (.xlsx, .xls, .csv). Standard columns will be auto-mapped.</p>
+
+          <div class="drop-zone" id="excelDropZone">
+            <div class="drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h4>Drag and drop your Excel or CSV file here</h4>
+            <p style="font-size:12px; color:var(--text-dim); margin-top:6px;">or click to browse local files</p>
+            <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display:none;">
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3><i class="fa-brands fa-google-drive"></i> Google Sheets API Sync</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Sync student records directly from a live Google Spreadsheet.</p>
+
+          <div style="display:flex; gap:12px;">
+            <input type="text" id="gsheetIdInput" class="form-control" placeholder="Enter Google Spreadsheet ID (e.g. 1BxiMVs0XRnt3...)">
+            <button id="btnSyncGSheet" class="btn btn-primary"><i class="fa-solid fa-rotate"></i> Sync Sheet</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3>Imported Student Roster</h3>
+          <div class="data-table-wrapper" style="margin-top:16px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Student Name</th>
+                  <th>Email</th>
+                  <th>Course</th>
+                  <th>Date</th>
+                  <th>Cert ID</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="importedStudentsBody">
+                <tr><td colspan="8" style="text-align:center; color:var(--text-dim);">No students imported yet. Upload an Excel or CSV file.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Certificate Designer -->
+      <section id="view-designer" class="view-container">
+        <div style="display:grid; grid-template-columns: 350px 1fr; gap:24px;">
+          <!-- Controls -->
+          <div class="glass-card">
+            <h3>Certificate Options</h3>
+            <br>
+            <div class="form-group">
+              <label>Select Template</label>
+              <select id="templateSelect" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label>Orientation</label>
+              <select id="designerOrientation" class="form-control">
+                <option value="landscape">Landscape (Horizontal)</option>
+                <option value="portrait">Portrait (Vertical)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Page Size</label>
+              <select id="designerPageSize" class="form-control">
+                <option value="A4">A4 Standard</option>
+                <option value="Letter">US Letter</option>
+              </select>
+            </div>
+
+            <button id="btnRefreshPreview" class="btn btn-primary" style="width:100%;">
+              <i class="fa-solid fa-arrows-rotate"></i> Update Live Preview
+            </button>
+          </div>
+
+          <!-- Preview Frame -->
+          <div class="glass-card" style="display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3>Live Certificate Preview</h3>
+              <div style="font-size:12px; color:var(--text-muted);">Placeholders: {{NAME}}, {{COURSE}}, {{DATE}}, {{QR_CODE}}, {{CERTIFICATE_ID}}</div>
+            </div>
+            
+            <iframe id="certPreviewIframe" style="width:100%; height:550px; border:1px solid var(--border-glass); border-radius:var(--radius-md); background:#fff;"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Bulk Generator & Email -->
+      <section id="view-bulk" class="view-container">
+        <div class="glass-card">
+          <h3><i class="fa-solid fa-rocket"></i> Batch Certificate Generation & Gmail API Dispatch</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Generate high-resolution PDFs and send personalized certificate emails to all pending students via your authenticated Google account.</p>
+
+          <!-- OAuth Warning Banner if not connected -->
+          <div id="bulkAuthBanner" style="display:none; padding:16px; border-radius:var(--radius-sm); background:rgba(245,158,11,0.15); border:1px solid var(--accent-warning); margin-bottom:20px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color:var(--accent-warning);"></i>
+            <strong> Google Account Not Connected!</strong> You must connect your Google Account in <a href="#" onclick="document.querySelector('[data-view=\'settings\']').click()" style="color:var(--accent-primary);">Settings</a> before sending bulk emails.
+          </div>
+
+          <div style="display:flex; gap:16px; margin-bottom:24px;">
+            <button id="btnStartBatch" class="btn btn-primary" style="padding:14px 28px; font-size:16px;">
+              <i class="fa-solid fa-play"></i> Start Batch Process (Generate & Send)
+            </button>
+            <button id="btnDownloadZip" class="btn btn-secondary">
+              <i class="fa-solid fa-file-zipper"></i> Download All PDFs (.ZIP)
+            </button>
+          </div>
+
+          <!-- Progress Box -->
+          <div id="progressBox" style="display:none; margin-top:20px;">
+            <div style="display:flex; justify-content:space-between; font-weight:600; font-size:14px;">
+              <span id="progressStatusText">Processing batch certificates...</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="progressBarFill" class="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Audit Logs -->
+      <section id="view-logs" class="view-container">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3>Audit Logs & Verification History</h3>
+            <button id="btnClearLogs" class="btn btn-secondary" style="color:var(--accent-danger);">
+              <i class="fa-solid fa-trash"></i> Clear Logs
+            </button>
+          </div>
+
+          <div style="display:flex; gap:16px; margin-bottom:20px;">
+            <input type="text" id="logSearchInput" class="form-control" placeholder="Search by student name, email, cert ID...">
+            <select id="logStatusFilter" class="form-control" style="width:200px;">
+              <option value="all">All Statuses</option>
+              <option value="sent">Sent</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Student Name</th>
+                  <th>Email</th>
+                  <th>Certificate ID</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody">
+                <tr><td colspan="6" style="text-align:center; color:var(--text-dim);">No logs available.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Scheduler -->
+      <section id="view-scheduler" class="view-container">
+        <div class="glass-card">
+          <h3><i class="fa-solid fa-clock"></i> Automated Workflow Scheduler</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Configure node-cron jobs for automatic Google Sheets sync and Gmail API certificate dispatches.</p>
+
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Schedule Name</th>
+                  <th>Cron Expression</th>
+                  <th>Status</th>
+                  <th>Last Run</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="schedulerTableBody">
+                <tr><td colspan="5" style="text-align:center; color:var(--text-dim);">No schedules configured.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Settings -->
+      <section id="view-settings" class="view-container">
+        <!-- Google OAuth 2.0 Account Card -->
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3><i class="fa-brands fa-google" style="color:#4285F4;"></i> Google Account Authentication (OAuth 2.0 & Gmail API)</h3>
+            <span id="googleAuthBadge" class="badge badge-pending">Checking...</span>
+          </div>
+
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">
+            Connect your Google account to automatically send emails via Gmail API. No SMTP credentials or plain passwords required.
+          </p>
+
+          <div style="background:rgba(0,0,0,0.2); border:1px solid var(--border-glass); border-radius:var(--radius-sm); padding:20px; margin-bottom:20px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; font-size:14px;">
+              <div><strong>Connected Account:</strong> <span id="googleAccountEmail" style="color:var(--accent-primary);">Not Connected</span></div>
+              <div><strong>Last Authentication:</strong> <span id="googleLastAuth">-</span></div>
+              <div><strong>Total Gmail API Dispatches:</strong> <span id="googleEmailsCount">0</span></div>
+              <div><strong>Test Verification Status:</strong> <span id="googleTestStatus">Not Verified</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <button id="btnConnectGoogle" class="btn btn-primary">
+              <i class="fa-brands fa-google"></i> Connect Google Account
+            </button>
+            <button id="btnSendTestEmail" class="btn btn-secondary">
+              <i class="fa-solid fa-paper-plane"></i> Send Test Email to Myself
+            </button>
+            <button id="btnDisconnectGoogle" class="btn btn-secondary" style="color:var(--accent-danger); border-color:rgba(239,68,68,0.3); display:none;">
+              <i class="fa-solid fa-right-from-bracket"></i> Disconnect Account
+            </button>
+          </div>
+        </div>
+
+        <!-- Organization Settings -->
+        <div class="glass-card">
+          <h3><i class="fa-solid fa-building"></i> Organization Info</h3>
+          <br>
+          <form id="settingsForm">
+            <div class="form-group">
+              <label>Organization Name</label>
+              <input type="text" id="setOrgName" class="form-control" placeholder="Acme Academy" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Organization Info</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

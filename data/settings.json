@@ -1,0 +1,37 @@
+{
+  "orgName": "Acme Academy",
+  "orgLogo": "",
+  "orgSignature": "",
+  "smtp": {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "secure": false,
+    "user": "",
+    "pass": "",
+    "fromName": "CertifyFlow Automation",
+    "fromAddress": "no-reply@organization.org"
+  },
+  "google": {
+    "serviceAccountEmail": "",
+    "privateKey": "",
+    "sheetId": ""
+  },
+  "defaultTemplateId": "default-landscape",
+  "theme": "dark",
+  "updatedAt": "2026-07-29T16:30:22.261Z",
+  "googleAuth": {
+    "connected": true,
+    "accountEmail": "somasaha0405@gmail.com",
+    "accountName": "Sonali Saha",
+    "tokens": {
+      "access_token": "ya29.a0ARGnu0Z7nJgzVUj4s-u-QlcGE9707NaGvX_58YehK1SytvHmnk78AW1heBx6ajcWNNbOVl70TiiF-qQOmgtBysR2pgoGlfPtrlO0KuQgcXQT2PlTvAa0sm6j8RUl2i9Ro9Z-uOVeUyejcnuJfFKYyeWwkvMR9UbH94uJQeoLsRBCR0Kocpoo6IuUOO_6B6KhkVMZ7GAaCgYKAVcSARMSFQHGX2MigI_ps9700vsX-O0xvmRFsw0206",
+      "refresh_token": "1//0gQyj-OGkq1eBCgYIARAAGBASNwF-L9Ir2hvDeJS1F_mo_kJkOUjiGnoLukw3M6ncrRO07_rL0b77Sn1_qXAARvKGKTNKB1ddhkw",
+      "token_type": "Bearer",
+      "expiry_date": 1785346221252,
+      "scope": "https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid",
+      "id_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjMwZmUwZTIzYzRkNmUzNmM1MjU3N2IxZTJmZWZkMWFiYzM4ODk1ZGUiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiI4NTc0OTgwNzMzNDctbmwybTdldTI1ZzhuYXV1ODNha3MzbDU1OHA3MzNrZHQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJhdWQiOiI4NTc0OTgwNzMzNDctbmwybTdldTI1ZzhuYXV1ODNha3MzbDU1OHA3MzNrZHQuYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLCJzdWIiOiIxMTE2MDU3NzEyOTU2NDIzMjM0OTEiLCJlbWFpbCI6InNvbWFzYWhhMDQwNUBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiYXRfaGFzaCI6IjI1YlVGdjBCdV85R29hZWpkNW42aUEiLCJuYW1lIjoiU29uYWxpIFNhaGEiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSVEyZW9KOWF1c3I2S09VMmdQNEcwTmlaTjlfaGg5OUx4aldGemI5T21waVEtTThWR1c9czk2LWMiLCJnaXZlbl9uYW1lIjoiU29uYWxpIiwiZmFtaWx5X25hbWUiOiJTYWhhIiwiaWF0IjoxNzg1MzQyNjIyLCJleHAiOjE3ODUzNDYyMjJ9.oaZ-lsQmvXdVt_SOt1lKU8zQgBvPq2BAruRGHxbnxDUxOyBWh0ilCzlCzDWdMH4kaxx0xAD04o26H0T3ke12zeJ99-bpkErWiS8Hq9HLUT-f7hrPJlEjmDVSvLRwYKkgx97UzkCPJpCh4_n0rdKu0WHQ1YBsN-3amYc-tuDOiHs6Ud1_f4i4WWjvMXdS5NmYFgHLw5k6iuMrahIsut75pOLv8nMPOcBl2xC0m3lUpHrTdsQsJGVB-ioQLXNdg7kQMNHU1p3gSpGKIHrUU1tRgztNoVDFMcuIVWrxRb_BWsQT4Y6ZseB1A4LAF-nbcOwfc7NPXTzH5Y2W_fZQTTxkAQ"
+    },
+    "lastAuthTime": "2026-07-29T14:17:12.937Z",
+    "testVerified": true
+  }
+}

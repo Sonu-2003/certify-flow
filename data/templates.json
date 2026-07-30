@@ -1,0 +1,24 @@
+[
+  {
+    "id": "default-landscape",
+    "createdAt": "2026-07-29T12:58:50.366Z",
+    "updatedAt": "2026-07-29T12:58:50.366Z",
+    "name": "Classic Landscape Certificate",
+    "orientation": "landscape",
+    "pageSize": "A4",
+    "category": "Course",
+    "bgImage": "",
+    "htmlContent": "<div class=\"cert-card cert-landscape\">\n  <div class=\"cert-border\">\n    <div class=\"cert-inner\">\n      <div class=\"cert-header\">\n        <h1 class=\"cert-title\">CERTIFICATE OF COMPLETION</h1>\n        <p class=\"cert-subtitle\">PROUDLY PRESENTED TO</p>\n      </div>\n      <div class=\"cert-recipient\">{{NAME}}</div>\n      <div class=\"cert-body\">\n        For successfully completing the comprehensive training course on\n        <div class=\"cert-course\">{{COURSE}}</div>\n        with an overall grade of <strong>{{GRADE}}</strong>.\n      </div>\n      <div class=\"cert-footer\">\n        <div class=\"cert-col\">\n          <div class=\"cert-val\">{{DATE}}</div>\n          <div class=\"cert-lbl\">Date of Issuance</div>\n        </div>\n        <div class=\"cert-col cert-qr-box\">\n          {{{QR_CODE}}}\n          <div class=\"cert-lbl\">Verify ID: {{CERTIFICATE_ID}}</div>\n        </div>\n        <div class=\"cert-col\">\n          <div class=\"cert-val\">{{INSTRUCTOR}}</div>\n          <div class=\"cert-lbl\">Instructor Signature</div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+  },
+  {
+    "id": "default-portrait",
+    "createdAt": "2026-07-29T12:58:50.366Z",
+    "updatedAt": "2026-07-29T12:58:50.366Z",
+    "name": "Modern Portrait Certificate",
+    "orientation": "portrait",
+    "pageSize": "A4",
+    "category": "Workshop",
+    "bgImage": "",
+    "htmlContent": "<div class=\"cert-card cert-portrait\">\n  <div class=\"cert-border\">\n    <div class=\"cert-inner\">\n      <div class=\"cert-header\">\n        <h1 class=\"cert-title\">CERTIFICATE OF ACHIEVEMENT</h1>\n        <p class=\"cert-subtitle\">THIS IS AWARDED TO</p>\n      </div>\n      <div class=\"cert-recipient\">{{NAME}}</div>\n      <div class=\"cert-body\">\n        In recognition of outstanding performance and completion of\n        <div class=\"cert-course\">{{COURSE}}</div>\n      </div>\n      <div class=\"cert-footer\">\n        <div class=\"cert-col\">\n          <div class=\"cert-val\">{{DATE}}</div>\n          <div class=\"cert-lbl\">Date</div>\n        </div>\n        <div class=\"cert-col cert-qr-box\">\n          {{{QR_CODE}}}\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+  }
+]

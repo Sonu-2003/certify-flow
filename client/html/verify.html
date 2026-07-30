@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Verification Portal - CertifyFlow</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .verify-card {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+    .verify-badge {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .badge-valid { background: rgba(16,185,129,0.2); color: var(--accent-success); }
+    .badge-invalid { background: rgba(239,68,68,0.2); color: var(--accent-danger); }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="verify-card glass-card">
+    <div style="font-size: 24px; font-weight: 800; margin-bottom: 8px;" class="brand-title">
+      <i class="fa-solid fa-shield-halved"></i> Certificate Verification Portal
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Enter an official Certificate ID below to verify authenticity and view credential details.</p>
+
+    <div style="display: flex; gap: 12px; margin-bottom: 28px;">
+      <input type="text" id="certIdInput" class="form-control" placeholder="e.g. CERT-172225890123" style="text-transform: uppercase;">
+      <button id="btnVerify" class="btn btn-primary"><i class="fa-solid fa-search"></i> Verify Credential</button>
+    </div>
+
+    <!-- Verification Result Box -->
+    <div id="verifyResult" style="display: none; text-align: left; padding-top: 20px; border-top: 1px solid var(--border-glass);">
+      <div style="text-align: center;">
+        <div id="verifyBadge" class="verify-badge badge-valid">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 id="verifyStatusTitle" style="font-size: 22px; margin-bottom: 4px;">OFFICIAL CERTIFICATE VERIFIED</h3>
+        <p id="verifySubtext" style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">This credential is authentic and issued by the registered organization.</p>
+      </div>
+
+      <div class="data-table-wrapper" style="margin-bottom: 20px;">
+        <table class="data-table">
+          <tr>
+            <td><strong>Student Name:</strong></td>
+            <td id="resName">-</td>
+          </tr>
+          <tr>
+            <td><strong>Course Name:</strong></td>
+            <td id="resCourse">-</td>
+          </tr>
+          <tr>
+            <td><strong>Issue Date:</strong></td>
+            <td id="resDate">-</td>
+          </tr>
+          <tr>
+            <td><strong>Certificate ID:</strong></td>
+            <td id="resCertId">-</td>
+          </tr>
+          <tr>
+            <td><strong>Issuing Organization:</strong></td>
+            <td id="resOrg">-</td>
+          </tr>
+          <tr>
+            <td><strong>Security Signature:</strong></td>
+            <td><code id="resHash" style="font-size: 11px; word-break: break-all;">-</code></td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="text-align: center;" id="pdfDownloadBox">
+        <a id="btnDownloadPdf" href="#" target="_blank" class="btn btn-secondary">
+          <i class="fa-solid fa-file-pdf"></i> Download Official PDF Copy
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const certIdParam = urlParams.get('certId');
+
+      const certIdInput = document.getElementById('certIdInput');
+      const btnVerify = document.getElementById('btnVerify');
+      const verifyResult = document.getElementById('verifyResult');
+
+      if (certIdParam) {
+        certIdInput.value = certIdParam;
+        performVerification(certIdParam);
+      }
+
+      btnVerify.addEventListener('click', () => {
+        const query = certIdInput.value.trim();
+        if (query) performVerification(query);
+      });
+
+      async function performVerification(certId) {
+        try {
+          const res = await fetch(`/api/v1/verification/verify?certId=${encodeURIComponent(certId)}`);
+          const json = await res.json();
+
+          verifyResult.style.display = 'block';
+
+          if (json.success && json.verified) {
+            document.getElementById('verifyBadge').className = 'verify-badge badge-valid';
+            document.getElementById('verifyBadge').innerHTML = '<i class="fa-solid fa-check"></i>';
+            document.getElementById('verifyStatusTitle').innerText = 'OFFICIAL CERTIFICATE VERIFIED';
+            document.getElementById('verifyStatusTitle').style.color = 'var(--accent-success)';
+            document.getElementById('verifySubtext').innerText = 'This credential is valid and registered in the official database.';
+
+            document.getElementById('resName').innerText = json.data.studentName;
+            document.getElementById('resCourse').innerText = json.data.course;
+            document.getElementById('resDate').innerText = json.data.issueDate;
+            document.getElementById('resCertId').innerText = json.data.certificateId;
+            document.getElementById('resOrg').innerText = json.data.organization;
+            document.getElementById('resHash').innerText = json.data.securityHash;
+
+            if (json.data.pdfUrl) {
+              document.getElementById('pdfDownloadBox').style.display = 'block';
+              document.getElementById('btnDownloadPdf').href = json.data.pdfUrl;
+            } else {
+              document.getElementById('pdfDownloadBox').style.display = 'none';
+            }
+          } else {
+            document.getElementById('verifyBadge').className = 'verify-badge badge-invalid';
+            document.getElementById('verifyBadge').innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            document.getElementById('verifyStatusTitle').innerText = 'INVALID CERTIFICATE';
+            document.getElementById('verifyStatusTitle').style.color = 'var(--accent-danger)';
+            document.getElementById('verifySubtext').innerText = json.message || 'No record found with this Certificate ID.';
+            document.getElementById('pdfDownloadBox').style.display = 'none';
+
+            document.getElementById('resName').innerText = '-';
+            document.getElementById('resCourse').innerText = '-';
+            document.getElementById('resDate').innerText = '-';
+            document.getElementById('resCertId').innerText = certId;
+            document.getElementById('resOrg').innerText = '-';
+            document.getElementById('resHash').innerText = '-';
+          }
+        } catch (err) {
+          alert('Verification request failed: ' + err.message);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
